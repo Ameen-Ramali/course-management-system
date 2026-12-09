@@ -1,44 +1,11 @@
-
 import React from "react";
+import { Link } from "react-router-dom";
+import courses from "../data/courses";
 import "./FeaturedCourses.css";
 
-// Sample course data.
-// Later, we can fetch this information from our backend/database.
-const featuredCourses = [
-  {
-    id: 1,
-    category: "Development",
-    title: "Full Stack Web Development",
-    description:
-      "Learn frontend and backend development by building practical web applications.",
-    lessons: 42,
-    duration: "12 weeks",
-    level: "Beginner",
-    icon: "bi-code-slash",
-  },
-  {
-    id: 2,
-    category: "Design",
-    title: "UI/UX Design Fundamentals",
-    description:
-      "Understand user experience, wireframing, prototyping, and modern interface design.",
-    lessons: 30,
-    duration: "8 weeks",
-    level: "Beginner",
-    icon: "bi-palette",
-  },
-  {
-    id: 3,
-    category: "Programming",
-    title: "Python Programming",
-    description:
-      "Build a strong programming foundation with Python and practical exercises.",
-    lessons: 36,
-    duration: "10 weeks",
-    level: "Intermediate",
-    icon: "bi-terminal",
-  },
-];
+// Use the SAME course data as the Courses and Course Details pages.
+// One data file = no mismatches. slice(0, 3) takes only the first 3 courses.
+const featuredCourses = courses.slice(0, 3);
 
 function FeaturedCourses() {
   return (
@@ -107,10 +74,11 @@ function FeaturedCourses() {
                 {course.level}
               </span>
 
-              <a href="#contact" className="course-link">
+              {/* Link opens the details page for THIS course, e.g. /courses/2 */}
+              <Link to={`/courses/${course.id}`} className="course-link">
                 View course
                 <i className="bi bi-arrow-right"></i>
-              </a>
+              </Link>
 
             </div>
 
